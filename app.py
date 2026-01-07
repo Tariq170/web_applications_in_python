@@ -2,6 +2,9 @@ import os
 from lib.database_connection import get_flask_database_connection
 from lib.album_repository import AlbumRepository
 from lib.album import Album
+from lib.artist_repository import ArtistRepository
+from lib.artist import Artist
+
 from flask import Flask, request
 
 # Create a new Flask app
@@ -28,6 +31,21 @@ def get_albums():
     connection = get_flask_database_connection(app)
     repository = AlbumRepository(connection)
     return "\n".join(f"{album}" for album in repository.all())
+
+
+@app.route("/artists", methods=["GET"])
+def get_artists():
+    connection = get_flask_database_connection(app)
+    repository = ArtistRepository(connection)
+    artists = repository.all()
+    names = []
+    for artist in artists:
+        names.append(artist.artist_names)
+
+    return ", ".join(names), 200
+
+
+
 
 # These lines start the server if you run this file directly
 # They also start the server configured to use the test database
